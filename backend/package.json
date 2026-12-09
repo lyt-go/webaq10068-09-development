@@ -1,0 +1,13 @@
+{
+  "name": "field-bulletin-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "现场简报交班独立服务：托管 frontend 交班页面并提供 /api/bulletin（零第三方依赖，复用 frontend/server/bulletin-core.ts）",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "startedAt": "2026-12-09T17:45:53.083Z",
+  "checks": [
+    {
+      "name": "重置服务端交班数据",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "API 健康检查",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "编辑台页面加载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "标题输入框默认北岭步道",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "结构化批注显示在编辑台",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "编辑台原稿预览仍可见 aside 私有内容（编辑侧不隐藏）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "短简报分享返回 201",
+      "ok": true,
+      "detail": "HTTP 201"
+    },
+    {
+      "name": "H1 是新交班记录且标题为北岭步道",
+      "ok": true,
+      "detail": "h_7c4977fe0be5"
+    },
+    {
+      "name": "H1 摘要段落数为 4（annotation 段被剔除）",
+      "ok": true,
+      "detail": "paragraphCount=4"
+    },
+    {
+      "name": "H1 返回阅览链接",
+      "ok": true,
+      "detail": "/reader.html?h=h_7c4977fe0be5"
+    },
+    {
+      "name": "长简报分享返回 201",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H2 标题同样为北岭步道",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H2 段落数恰为 1800",
+      "ok": true,
+      "detail": "paragraphCount=1800"
+    },
+    {
+      "name": "两次交班是不同记录",
+      "ok": true,
+      "detail": "h_7c4977fe0be5 vs h_25c9e7f33132"
+    },
+    {
+      "name": "编辑台列表含两次同名交班",
+      "ok": true,
+      "detail": "h_25c9e7f33132,h_7c4977fe0be5"
+    },
+    {
+      "name": "A 阅览页标题渲染为北岭步道",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 页面正文含短简报篇首标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 页面正文含短简报篇末标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 渲染段落数为 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 页面未渲染 aside 私有句",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 页面未渲染批注标记文本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 页面初始状态为未提交已读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 拥有独立读者标识",
+      "ok": true,
+      "detail": "af2c2928-8e03-417c-abe3-72076414e276"
+    },
+    {
+      "name": "【响应体】H1 接口 HTTP 200 且为 JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 不含 <aside> 标签",
+      "ok": true,
+      "detail": "contains aside: false"
+    },
+    {
+      "name": "【响应体】H1 不含“只供编辑查看”",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 不含批注段文本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 不含 HTML 批注注释",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 不含结构化批注",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 不返回 draftContent 字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 不返回 annotations 字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 交付段落数=4 且含篇首篇末",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H1 仅含白名单标签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 阅览页标题同样为北岭步道",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 渲染的 <p> 恰为 1800 段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 正文可读长简报篇首",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 正文可读长简报篇末",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 正文包含中段编号 P0900 附近",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 页面未渲染 aside 私有句",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 页面初始状态为未提交已读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 拥有与 A 不同的独立读者标识",
+      "ok": true,
+      "detail": "af2c2928-8e03-417c-abe3-72076414e276 vs 07ca1e12-da78-489a-8523-302bd6038ec4"
+    },
+    {
+      "name": "【响应体】H2 不含 <aside> 与私有句",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H2 段落数=1800 且篇首篇末齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【响应体】H2 不返回原稿/批注字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器 A 从未访问 desk.html",
+      "ok": true,
+      "detail": "http://127.0.0.1:5173/reader.html?h=h_7c4977fe0be5 | http://127.0.0.1:5173/@vite/client | http://127.0.0.1:5173/bulletin.css | http://127.0.0.1:5173/reader.js | http://127.0.0.1:5173/bulletin.js | http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs"
+    },
+    {
+      "name": "浏览器 B 从未访问 desk.html",
+      "ok": true,
+      "detail": "http://127.0.0.1:5173/reader.html?h=h_25c9e7f33132 | http://127.0.0.1:5173/@vite/client | http://127.0.0.1:5173/bulletin.css | http://127.0.0.1:5173/reader.js | http://127.0.0.1:5173/node_modules/vite/dist/client/env.mjs | http://127.0.0.1:5173/bulletin.js"
+    },
+    {
+      "name": "更正后另发的同名交班 H3 创建成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H3 序号为 3",
+      "ok": true,
+      "detail": "sequence=3"
+    },
+    {
+      "name": "原链接 H1 刷新后仍是第一次的正文（篇末标记不变）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "原链接 H1 不包含更正版内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H1 哈希与首次交付一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H3 接口交付的是更正版正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H3 与 H1 正文哈希不同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已读回执提交返回 201",
+      "ok": true,
+      "detail": "HTTP 201"
+    },
+    {
+      "name": "回执关联 H1 且绑定实读正文哈希",
+      "ok": true,
+      "detail": "receipt=r_250dde7a0fdb hash=1f2231eef337"
+    },
+    {
+      "name": "阅览页显示回执编号与已读状态",
+      "ok": true,
+      "detail": "read-status done | 已于 2026-12-09 17:46:12 提交已读"
+    },
+    {
+      "name": "同一读者重复提交幂等返回同一回执",
+      "ok": true,
+      "detail": "created=false"
+    },
+    {
+      "name": "编辑台 H1 卡片显示已读与本次回执",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "编辑台 H2 卡片仍为未读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "编辑台 H3（同名新稿）卡片仍为未读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】H1 已读且回执就是 rA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】H2 未读（回执不串稿）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】H3 未读（同名其他交班不随之已读）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】H1 只有一条回执（重复提交幂等）",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "回执查询面板展示回执编号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回执查询面板关联到 H1 与同名标题北岭步道",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回执查回的实读正文是 H1 旧版篇首/篇末",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回执查回的正文不含更正版内容",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回执查回的正文不含 aside 私有句",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回执查回正文渲染 4 段",
+      "ok": true,
+      "detail": "paras=4"
+    },
+    {
+      "name": "回执查询面板展示实读哈希与 H1 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】回执查询 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】回执关联正文与 H1 首次交付逐字节一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】回执正文哈希=回执绑定哈希",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "【API】回执正文不同于更正稿 H3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "编辑台接口保留含 aside 的原稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "编辑台接口保留结构化批注",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 读者视角 H2 仍无已读回执",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 刷新阅览页仍显示尚未提交已读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "短链 /read/<id> 返回阅览页 HTML",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "三个浏览器页面均无未捕获 JS 异常",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "final": {
+    "h1": {
+      "id": "h_7c4977fe0be5",
+      "url": "http://127.0.0.1:5173/reader.html?h=h_7c4977fe0be5",
+      "bodyHash": "1f2231eef337fd27cdc91daff24175ce4df210503483eb96e0d540452920f0d6",
+      "receiptId": "r_250dde7a0fdb"
+    },
+    "h2": {
+      "id": "h_25c9e7f33132",
+      "url": "http://127.0.0.1:5173/reader.html?h=h_25c9e7f33132",
+      "bodyHash": "5cb5cfebcb31866208ac97d325062a7855404090a282cf5166fd5d49662d24be"
+    },
+    "h3": {
+      "id": "h_b5c7ed201e04",
+      "url": "http://127.0.0.1:5173/reader.html?h=h_b5c7ed201e04",
+      "bodyHash": "c362907a42d6fe97d5992d2fe4b920eb1c235bd82a37b58a8afbd7b03f830fa4"
+    },
+    "readerIdA": "af2c2928-8e03-417c-abe3-72076414e276",
+    "readerIdB": "07ca1e12-da78-489a-8523-302bd6038ec4"
+  },
+  "pageErrors": []
+}

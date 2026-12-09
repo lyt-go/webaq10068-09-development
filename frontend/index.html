@@ -4,8 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>脚本拦截看板</title>
+    <style>
+      /* 工作台顶部的跨模块桥接条：进入现场简报编辑台 / 交班流程 */
+      .bridge-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #101828;
+        color: #e5e7eb;
+        padding: 0 20px;
+        height: 44px;
+        font-size: 13.5px;
+      }
+      .bridge-bar a { color: #cdddf3; text-decoration: none; }
+      .bridge-bar a:hover { color: #ffffff; text-decoration: underline; }
+      .bridge-bar .bridge-title { font-weight: 700; color: #ffffff; font-size: 15px; letter-spacing: 0.04em; }
+      .bridge-bar .bridge-sep { color: #3b4a63; }
+      .bridge-bar .spacer { flex: 1; }
+      .bridge-bar .bridge-note { color: #8ea0bd; font-size: 12px; }
+    </style>
   </head>
-  <body><nav><a href="/desk.html">编辑现场简报</a></nav>
+  <body>
+    <nav class="bridge-bar">
+      <a class="bridge-title" href="/">脚本拦截看板</a>
+      <span class="bridge-sep">|</span>
+      <a href="/desk.html">编辑现场简报</a>
+      <span class="spacer"></span>
+      <span class="bridge-note">现场简报交班：编辑台核对分享 → 接班人独立浏览器阅览并回执</span>
+    </nav>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

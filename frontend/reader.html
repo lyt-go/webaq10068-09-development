@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>交班简报阅览</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body class="reader-page">
+    <header class="site-topbar">
+      <a class="brand" href="/">现场简报 · 交班阅览</a>
+      <span class="spacer"></span>
+      <span class="env-hint">交班审核专用 · 仅展示核对版正文</span>
+    </header>
+
+    <main class="reader-main">
+      <div id="loading" class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>正在调取本次交班的核对版正文…</p>
+      </div>
+
+      <div id="error-box" class="error-box" hidden>
+        <h2>无法打开本次交班</h2>
+        <p id="error-message">链接无效或交班不存在。</p>
+      </div>
+
+      <article id="reader-doc" class="reader-shell" hidden>
+        <header class="doc-head">
+          <p class="doc-kicker">交班审核 · 核对版</p>
+          <h1 id="doc-title" class="doc-title"></h1>
+          <dl class="doc-meta">
+            <div><dt>交班编号</dt><dd id="doc-id"></dd></div>
+            <div><dt>分享时间</dt><dd id="doc-time" style="font-family:inherit"></dd></div>
+            <div><dt>正文段落</dt><dd id="doc-paras"></dd></div>
+            <div><dt>交付正文哈希</dt><dd id="doc-hash"></dd></div>
+          </dl>
+        </header>
+
+        <div id="article" class="bulletin-body" aria-label="交班简报正文"></div>
+
+        <hr class="doc-divider" />
+
+        <div class="read-panel">
+          <div id="read-status" class="read-status">
+            <span class="dot" style="width:8px;height:8px;border-radius:50%;background:currentColor"></span>
+            <span id="read-status-text">尚未提交已读回执</span>
+            <span id="read-receipt-id" class="rid"></span>
+          </div>
+          <span class="spacer" style="flex:1"></span>
+          <button id="mark-read" class="btn primary" type="button">提交已读</button>
+        </div>
+
+        <p class="fineprint">
+          本页只交付编辑核对并分享的那一版正文与允许的排版；编辑批注以及标记为编辑查看的私有内容
+          在服务端交付前已整段剔除，不会出现在阅览接口的响应资料中。提交已读后，编辑台可凭回执查回本次实读的正文版本。
+        </p>
+      </article>
+    </main>
+
+    <script type="module" src="./reader.js"></script>
+  </body>
+</html>

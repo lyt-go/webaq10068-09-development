@@ -1,3 +1,98 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报编辑台 · 交班</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body>
+    <header class="site-topbar">
+      <a class="brand" href="/">现场简报编辑台</a>
+      <nav>
+        <a href="/">返回工作台</a>
+        <a href="/desk.html">简报编辑</a>
+      </nav>
+      <span class="spacer"></span>
+      <span class="env-hint">草稿保存在本浏览器；交班快照与回执由服务端保管</span>
+    </header>
+
+    <main class="page">
+      <div class="page-head">
+        <h1>现场简报 · 交班编辑台</h1>
+        <p>核对无误后生成一次不可变的交班链接。接班人打开阅览页看到的是分享那一刻的正文与允许的排版；<code>&lt;aside&gt;</code> 编辑私有内容与批注只留在编辑台，不会进入审读交付。</p>
+      </div>
+
+      <div class="grid">
+        <!-- 左：编辑区 -->
+        <section class="card" aria-label="简报编辑">
+          <h2>编辑本次简报 <span class="tag">编辑稿</span></h2>
+
+          <label class="field">
+            <span class="lbl">简报标题（两次交班可同名）</span>
+            <input id="title" type="text" maxlength="200" placeholder="例如：北岭步道" />
+          </label>
+
+          <label class="field">
+            <span class="lbl">简报正文（HTML）</span>
+            <textarea id="draft" spellcheck="false" placeholder="&lt;p&gt;篇首……&lt;/p&gt;&#10;&lt;p&gt;……&lt;/p&gt;"></textarea>
+            <p class="hint">
+              允许排版：<code>&lt;p&gt;</code> <code>&lt;em&gt;</code> <code>&lt;strong&gt;</code> <code>&lt;br&gt;</code>。
+              <code>&lt;aside&gt;</code>、class 含 annotation/批注 的块与 HTML 注释会在服务端整段剔除，不随交班发送。
+            </p>
+          </label>
+
+          <div class="btn-row" style="margin-bottom: 6px">
+            <button id="save" class="btn" type="button">保存草稿到本浏览器</button>
+            <button id="share" class="btn primary" type="button">核对并生成交班链接</button>
+            <span id="save-state" class="muted"></span>
+          </div>
+
+          <div class="preview-box" aria-label="编辑原稿预览">
+            <p class="preview-title">编辑原稿预览（编辑台口径，aside / 批注文字在此可见）</p>
+            <article id="published" class="bulletin-body"></article>
+          </div>
+        </section>
+
+        <!-- 右：批注 + 回执查询 -->
+        <div>
+          <section class="card" aria-label="编辑批注">
+            <h2>编辑批注 <span class="tag">仅留编辑台</span></h2>
+            <ul id="annotation-list" class="annotation-list"></ul>
+            <form id="annotation-form" class="anno-form">
+              <input id="annotation-input" type="text" maxlength="500" placeholder="写一条批注（不会发给审读侧）" />
+              <button class="btn" type="submit">添加批注</button>
+            </form>
+            <p class="hint">批注随本次交班记录保存在编辑台，阅览页接口不返回批注字段。</p>
+          </section>
+
+          <section class="card" aria-label="回执查询">
+            <h2>按回执查询实读正文</h2>
+            <form id="receipt-query-form" class="receipt-lookup">
+              <input id="receipt-id" type="search" placeholder="输入回执编号，如 r_a1b2c3d4e5f6" />
+              <button class="btn primary" type="submit">查询</button>
+            </form>
+            <div id="receipt-result" class="receipt-result" hidden></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 下：交班记录 -->
+      <div class="section-head">
+        <h2>交班记录与已读回执</h2>
+        <span class="muted" id="list-updated">每 5 秒自动刷新</span>
+        <span class="spacer"></span>
+        <button id="refresh-list" class="btn small" type="button">立即刷新</button>
+        <button id="reset-all" class="btn small danger" type="button">清空全部交班记录</button>
+      </div>
+      <div id="handover-list" class="handover-list" aria-live="polite"></div>
+    </main>
+
+    <footer class="page-foot">
+      现场简报交班流程：编辑核对 → 服务端清洗并固化快照 → 接班人用独立浏览器打开阅览页 → 提交已读回执 → 编辑台凭回执查回当时实读的那一版正文。
+    </footer>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>
